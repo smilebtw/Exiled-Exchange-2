@@ -1,5 +1,5 @@
 <template>
-  <div id="app" class="font-poe-sc text-sm">
+  <div id="app" class="font-ui text-sm">
     <OverlayWindow />
   </div>
 </template>
@@ -17,7 +17,7 @@ import OverlayWindow from "./overlay/OverlayWindow.vue";
 @tailwind utilities;
 
 .table-stripped tbody tr:nth-child(odd) {
-  background: #353f52;
+  background: #1d1d20;
 }
 
 #app {

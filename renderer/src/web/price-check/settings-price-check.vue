@@ -203,6 +203,9 @@
           </ui-toggle>
         </div>
       </div>
+      <ui-checkbox class="mx-2 mb-4" v-model="autoSearchOnChange">{{
+        t(":auto_search_on_change")
+      }}</ui-checkbox>
       <div class="mx-2 mb-2">
         <div class="mb-1 flex-1">{{ t(":extra_delay") }}</div>
         <div class="flex">
@@ -340,6 +343,10 @@ export default defineComponent({
       smartInitialSearch: configModelValue(
         () => configWidget.value,
         "smartInitialSearch",
+      ),
+      autoSearchOnChange: configModelValue(
+        () => configWidget.value,
+        "autoSearchOnChange",
       ),
       lockedInitialSearch: configModelValue(
         () => configWidget.value,

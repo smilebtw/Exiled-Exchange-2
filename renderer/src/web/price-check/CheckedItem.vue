@@ -75,6 +75,7 @@ import {
   ref,
   nextTick,
   computed,
+  onUnmounted,
   ComponentPublicInstance,
 } from "vue";
 import { useI18n } from "vue-i18n";
@@ -82,7 +83,11 @@ import { ItemRarity, ItemCategory, ParsedItem } from "@/parser";
 import TradeListing from "./trade/TradeListing.vue";
 import TradeBulk from "./trade/TradeBulk.vue";
 import TradeLinks from "./trade/TradeLinks.vue";
-import { apiToSatisfySearch, getTradeEndpoint } from "./trade/common";
+import {
+  apiToSatisfySearch,
+  getTradeEndpoint,
+  retryAfterSeconds,
+} from "./trade/common";
 import PriceTrend from "./trends/PriceTrend.vue";
 import FiltersBlock from "./filters/FiltersBlock.vue";
 import { createPresets } from "./filters/create-presets";
@@ -150,7 +155,10 @@ export default defineComponent({
     const tradeAPI = ref<"trade" | "bulk">("bulk");
 
     // TradeListing.vue OR TradeBulk.vue
-    const tradeService = ref<{ execSearch(): void } | null>(null);
+    const tradeService = ref<{
+      execSearch(): void;
+      error?: string | null;
+    } | null>(null);
     // FiltersBlock.vue
     const filtersComponent = ref<ComponentPublicInstance>(null!);
 
@@ -240,12 +248,74 @@ export default defineComponent({
         const cIntaracted = curr[1];
         const pIntaracted = prev[1];
 
-        if (cItem === pItem && cIntaracted === true && pIntaracted === true) {
+        if (cItem !== pItem) {
+          cancelAutoSearch();
+          return;
+        }
+
+        if (widget.value.autoSearchOnChange) {
+          // any change of a filter redoes the search by itself
+          scheduleAutoSearch();
+        } else if (cIntaracted === true && pIntaracted === true) {
           // force user to press Search button on change
           doSearch.value = false;
         }
       },
       { deep: true },
+    );
+
+    // Debounced, so toggling a few modifiers in a row or typing a
+    // min/max value results in a single request to the trade API.
+    const AUTO_SEARCH_DELAY_MS = 600;
+    let autoSearchTimer: ReturnType<typeof setTimeout> | null = null;
+
+    function cancelAutoSearch() {
+      if (autoSearchTimer != null) {
+        clearTimeout(autoSearchTimer);
+        autoSearchTimer = null;
+      }
+    }
+
+    function scheduleAutoSearch() {
+      cancelAutoSearch();
+      autoSearchTimer = setTimeout(() => {
+        autoSearchTimer = null;
+
+        if (!doSearch.value) {
+          // watcher above executes the search
+          doSearch.value = true;
+          return;
+        }
+
+        tradeAPI.value = apiToSatisfySearch(
+          props.item,
+          itemStats.value,
+          itemFilters.value,
+        );
+        nextTick(() => {
+          tradeService.value?.execSearch();
+        });
+      }, AUTO_SEARCH_DELAY_MS);
+    }
+
+    onUnmounted(cancelAutoSearch);
+
+    // Searching on every change runs into the rate limit of the trade site
+    // sooner. Instead of asking to press "Retry", wait it out.
+    watch(
+      () => tradeService.value?.error,
+      (error) => {
+        const seconds = retryAfterSeconds(error);
+        if (seconds == null || !widget.value.autoSearchOnChange) return;
+        if (autoSearchTimer != null) return;
+        autoSearchTimer = setTimeout(
+          () => {
+            autoSearchTimer = null;
+            tradeService.value?.execSearch();
+          },
+          seconds * 1000 + 250,
+        );
+      },
     );
 
     watch(

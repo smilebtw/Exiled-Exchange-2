@@ -405,7 +405,11 @@
     "client_log_explain": "Client.txt log file contains debugging info and chat logs. This is used to detect zone changes and player level ups.",
     "hide_overlay_on_blur": "Fully hide overlay when it loses focus instead of making it transparent.",
     "hide_overlay_on_blur_hint": "This may gain performance improvements on some systems, but may induce flickering.",
-    "alpha_beta_coe": "Use beta.craftofexile.com"
+    "alpha_beta_coe": "Use beta.craftofexile.com",
+    "hotkey_conflict": "Used more than once: {0}",
+    "hotkeys_chat": "Chat commands",
+    "hotkeys_item": "Item under cursor",
+    "hotkeys_widgets": "Widgets"
   },
   "price_check": {
     "name": "Price check",
@@ -450,7 +454,8 @@
     "warn_advanced": "Advanced settings",
     "initial_delay": "Initial clipboard check delay",
     "saved_augments": "Saved Augments, X to remove",
-    "show_item_check_links": "Show Item Check links"
+    "show_item_check_links": "Show Item Check links",
+    "auto_search_on_change": "Search again automatically when a filter is changed"
   },
   "poe2_new": {
     "beta_warning": "This is in BETA for POE2, things will not work always as expected.",
@@ -525,5 +530,24 @@
     "save": "Save",
     "confirm": "Confirm",
     "clear": "Clear Saved"
+  },
+  "session": {
+    "name": "Session",
+    "live": "live",
+    "duration": "Time",
+    "maps": "Maps",
+    "areas": "Areas",
+    "deaths": "Deaths",
+    "levels": "Levels",
+    "no_level_up": "no level up yet",
+    "avg_map": "Average per map",
+    "character": "Character",
+    "no_data": "Nothing yet. Enter an area in game and it will show up here.",
+    "enable_log": "Enable reading of Client.txt in settings to track your session.",
+    "new_session": "New session",
+    "xp_note": "XP is shown as levels: the game log has no XP numbers.",
+    "toggle_key": "Show / hide session panel",
+    "clear_history": "Clear history",
+    "help": "Counts maps and areas you entered, time spent in each one, deaths and levels gained since the game was started. Past sessions are kept, use the arrows on the panel to browse them."
   }
 }

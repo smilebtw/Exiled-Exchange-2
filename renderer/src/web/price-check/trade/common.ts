@@ -170,3 +170,9 @@ export function preventQueueCreation(
     );
   }
 }
+
+/** Seconds to wait, when `message` is the error of `preventQueueCreation`. */
+export function retryAfterSeconds(message: string | null | undefined) {
+  const match = message?.match(/^Retry after (\d+) seconds$/);
+  return match ? Number(match[1]) : null;
+}

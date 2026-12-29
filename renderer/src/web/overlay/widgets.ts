@@ -46,6 +46,7 @@ export interface PriceCheckWidget extends Widget {
   collapseListings: "api" | "app";
   smartInitialSearch: boolean;
   lockedInitialSearch: boolean;
+  autoSearchOnChange: boolean;
   activateStockFilter: boolean;
   showCursor: boolean;
   requestPricePrediction: boolean;

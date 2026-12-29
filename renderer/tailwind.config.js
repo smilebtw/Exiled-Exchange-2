@@ -22,16 +22,17 @@ module.exports = {
       rare: "#ffff77",
       unique: "#af6025",
 
+      // Paleta neutra (sem o tom azulado do original)
       gray: {
-        100: "#f7fafc",
-        200: "#edf2f7",
-        300: "#e2e8f0",
-        400: "#cbd5e0",
-        500: "#a0aec0",
-        600: "#718096",
-        700: "#4a5568",
-        800: "#2d3748",
-        900: "#1a202c",
+        100: "#f4f4f5",
+        200: "#e4e4e7",
+        300: "#cfcfd4",
+        400: "#a6a6ae",
+        500: "#7f7f88",
+        600: "#52525a",
+        700: "#2a2a2f",
+        800: "#151517",
+        900: "#0a0a0b",
       },
       red: {
         100: "#fff5f5",

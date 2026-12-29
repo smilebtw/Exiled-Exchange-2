@@ -1,7 +1,7 @@
 <template>
-  <div class="flex">
-    <label class="flex-1"
-      >{{ t(schema.translationKey) }}
+  <div class="flex items-baseline gap-2">
+    <label class="min-w-0 flex-1 truncate"
+      >{{ schema.label ?? t(schema.translationKey) }}
       <span v-if="schema.required" :class="$style.required">*</span></label
     >
     <HotkeyInput
@@ -48,6 +48,8 @@ import HotkeyInput from "../settings/HotkeyInput.vue";
 
 export interface HotkeySchema {
   readonly translationKey: string;
+  /** Text shown as is (user-defined names), instead of a translation. */
+  readonly label?: string;
   readonly config:
     | { value: string | null }
     | {

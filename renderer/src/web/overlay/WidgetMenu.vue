@@ -56,7 +56,7 @@
       </div>
       <div v-else class="px-1 pb-1">
         <textarea
-          class="block resize-none rounded bg-gray-700 px-2 py-1.5"
+          class="block w-full resize-none overflow-hidden whitespace-nowrap rounded bg-gray-700 px-2 py-1.5"
           rows="1"
           spellcheck="false"
           :placeholder="t(':price_check')"

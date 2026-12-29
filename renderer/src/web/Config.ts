@@ -8,6 +8,7 @@ import type { ItemCheckWidget } from "./item-check/widget";
 import type { ItemSearchWidget } from "./item-search/widget";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
+import type { SessionWidget } from "./session/widget";
 
 const _config = shallowRef<Config | null>(null);
 let _lastSavedConfig: Config | null = null;
@@ -156,13 +157,13 @@ export interface Config {
   enableAlphas: boolean;
   alphas: Array<"library" | "beta-coe">;
   tipsFrequency: TipsFrequency;
-  readClientLog: boolean; // default to false, opt-in only
+  readClientLog: boolean;
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 37,
+  configVersion: 38,
   overlayKey: "Shift + Space",
-  overlayBackground: "rgba(129, 139, 149, 0.15)",
+  overlayBackground: "rgba(0, 0, 0, 0.3)",
   overlayBackgroundClose: true,
   overlayAlwaysClose: false,
   hideOverlayOnBlur: false,
@@ -232,7 +233,7 @@ export const defaultConfig = (): Config => ({
   enableAlphas: false, // default to false, opt-in only
   alphas: [],
   tipsFrequency: TipsFrequency.Normal,
-  readClientLog: false, // default to false, opt-in only
+  readClientLog: true, // session widget depends on it
 });
 
 function upgradeConfig(_config: Config): Config {
@@ -712,6 +713,37 @@ function upgradeConfig(_config: Config): Config {
     config.configVersion = 37;
   }
 
+  if (config.configVersion < 38) {
+    // NOTE: fork: auto search on filter change, session widget
+    config.widgets.find((w) => w.wmType === "price-check")!.autoSearchOnChange =
+      true;
+
+    if (!config.widgets.some((w) => w.wmType === "session")) {
+      config.widgets.push({
+        ...defaultConfig().widgets.find((w) => w.wmType === "session")!,
+        wmId: Math.max(0, ...config.widgets.map((_) => _.wmId)) + 1,
+      });
+    }
+
+    // neutral backdrop instead of the blueish one
+    if (config.overlayBackground === "rgba(129, 139, 149, 0.15)") {
+      config.overlayBackground = "rgba(0, 0, 0, 0.3)";
+    }
+
+    // session widget is fed by Client.txt
+    config.readClientLog = true;
+    const xpTracker = config.widgets.find(
+      (w) => w.wmType === "experience-tracker",
+    );
+    if (xpTracker) {
+      xpTracker.wmFlags = (xpTracker.wmFlags as string[]).filter(
+        (flag) => flag !== "menu::skip",
+      );
+    }
+
+    config.configVersion = 38;
+  }
+
   /* eslint-enable */
 
   return config as unknown as Config;
@@ -788,6 +820,15 @@ function getConfigForHost(): HostConfig {
       shortcut: library.logItemKey,
       keepModKeys: true,
       action: { type: "copy-item", target: "log-item" },
+    });
+  }
+
+  const session = AppConfig("session") as SessionWidget | undefined;
+  if (session?.toggleKey) {
+    actions.push({
+      shortcut: session.toggleKey,
+      keepModKeys: true,
+      action: { type: "trigger-event", target: "session-toggle" },
     });
   }
 

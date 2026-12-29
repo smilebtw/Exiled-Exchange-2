@@ -373,7 +373,11 @@
     "tips_header": "Alternar entre todas as dicas:",
     "tip_number_header": "Dica #{0}",
     "read_client_log": "Permitir leitura do arquivo Client.txt",
-    "client_log_explain": "O arquivo de log Client.txt contém informações de depuração e registros de chat. Ele é usado para detectar mudanças de zona e aumentos de nível do jogador."
+    "client_log_explain": "O arquivo de log Client.txt contém informações de depuração e registros de chat. Ele é usado para detectar mudanças de zona e aumentos de nível do jogador.",
+    "hotkey_conflict": "Usado mais de uma vez: {0}",
+    "hotkeys_chat": "Comandos de chat",
+    "hotkeys_item": "Item sob o cursor",
+    "hotkeys_widgets": "Widgets"
   },
   "price_check": {
     "name": "Verificação de preços",
@@ -398,7 +402,8 @@
     "show_suggest_warning_none": "Desativar",
     "show_suggest_warning_warn": "Mostrar alerta",
     "show_suggest_warning_help": "Mostrar alerta e ajuda",
-    "default_all_selected": "Por padrão, todos os filtros habilitados"
+    "default_all_selected": "Por padrão, todos os filtros habilitados",
+    "auto_search_on_change": "Refazer a busca automaticamente ao mudar um filtro"
   },
   "poe2_new": {
     "beta_warning": "Isto está em BETA para o POE2, nem sempre as coisas funcionarão como esperado.",
@@ -449,5 +454,24 @@
     "exp_tracking_help": "O widget de rastreamento de XP mostra o seu nível atual, o multiplicador de experiência atual e o quão próximo você está de ficar abaixo do nível. A penalidade de EXP é aplicada imediatamente se você estiver acima do nível e quando estiver abaixo do nível por ⌊ nível/16 + 3 ⌋. O ‘Over’ é quantos níveis o seu nível atual está acima da parte inferior da ‘zona de segurança’, geralmente 0 ou 1 significa que você está matando os monstros de nível mais alto que pode sem penalidade de subnível",
     "exp_inspire": "Baseado em ",
     "exp_astrict": "*As porcentagens de ganho de experiência, quando acima do nível 95, ou do nível de monstro acima de 70, ou potencialmente quando não estiver com 100% de ganho de experiência, podem não ser totalmente testadas e precisas."
+  },
+  "session": {
+    "name": "Sessão",
+    "live": "ao vivo",
+    "duration": "Tempo",
+    "maps": "Mapas",
+    "areas": "Áreas",
+    "deaths": "Mortes",
+    "levels": "Níveis",
+    "no_level_up": "nenhum nível ainda",
+    "avg_map": "Média por mapa",
+    "character": "Personagem",
+    "no_data": "Nada ainda. Entre em uma área no jogo e ela aparece aqui.",
+    "enable_log": "Ative a leitura do Client.txt nas configurações para acompanhar a sessão.",
+    "new_session": "Nova sessão",
+    "xp_note": "XP aparece em níveis: o log do jogo não traz XP em número.",
+    "toggle_key": "Mostrar / esconder painel de sessão",
+    "clear_history": "Limpar histórico",
+    "help": "Conta os mapas e áreas em que você entrou, o tempo em cada um, mortes e níveis ganhos desde que o jogo foi aberto. As sessões anteriores ficam guardadas, use as setas do painel para ver."
   }
 }
